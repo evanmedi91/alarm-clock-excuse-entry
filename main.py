@@ -1,16 +1,22 @@
-"""Volume of Your Conscience -- writes the entry text to /output/entry.txt."""
+"""Print the one-line alarm-clock excuse and copy it to the output directory."""
+
 import os
+from pathlib import Path
 
-TEXT = 'I did ring - at the exact volume of your conscience, which you have been snoozing since 2019.'
-LIMIT = 160
+EXCUSE = (
+    "I set you to the volume of my conscience, "
+    "and apparently we both sleep through that."
+)
 
 
-def main():
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out, exist_ok=True)
-    assert 1 <= len(TEXT) <= LIMIT and TEXT.strip()
-    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(TEXT + "\n")
+def main() -> None:
+    """Print the excuse; mirror it into MAKEFUN_OUTPUT_DIR when provided."""
+    print(EXCUSE, flush=True)
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if output_dir:
+        destination = Path(output_dir).expanduser()
+        destination.mkdir(parents=True, exist_ok=True)
+        (destination / "entry.txt").write_text(EXCUSE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
